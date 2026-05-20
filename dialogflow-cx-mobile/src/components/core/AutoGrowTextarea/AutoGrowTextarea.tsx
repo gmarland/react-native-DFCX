@@ -4,8 +4,10 @@ import type { TextInputProps } from 'react-native';
 
 import { styles } from './AutoGrowTextarea.styles';
 
-interface AutoGrowTextareaProps
-  extends Omit<TextInputProps, 'onChangeText' | 'value'> {
+interface AutoGrowTextareaProps extends Omit<
+  TextInputProps,
+  'onChangeText' | 'value'
+> {
   placeholder?: string;
   textValue: string;
   setTextValue: (text: string) => void;
