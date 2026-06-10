@@ -1,8 +1,11 @@
 {
   "compilerOptions": {
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
     "rootDir": ".",
     "paths": {
-      "dialogflow-cx-mobile": ["./src/index"]
+      "dialogflow-cx-mobile": ["./src/index"],
+      "react-native-dfcx": ["./src/index"]
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,

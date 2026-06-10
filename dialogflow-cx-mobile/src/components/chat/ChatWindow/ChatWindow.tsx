@@ -52,7 +52,7 @@ const ChatWindow = forwardRef<ChatWindowHandle, ChatWindowProps>(
     const queuedMessages = useRef<IMessage[]>([]);
     const lastMessage = useRef<Date | null>(null);
     const scrollViewRef = useRef<ScrollView | null>(null);
-    const intervalRef = useRef<NodeJS.Timeout | null>(null);
+    const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
     useImperativeHandle(ref, () => ({
       addMessages: async (messages: IMessage[]) => {
@@ -109,7 +109,9 @@ const ChatWindow = forwardRef<ChatWindowHandle, ChatWindowProps>(
         }
 
         if (msg?.visible && queuedMessages.current.length > 0) {
-          await new Promise((resolve) => setTimeout(resolve, delay));
+          await new Promise<void>((resolve) => {
+            setTimeout(resolve, delay);
+          });
         }
       }
 
